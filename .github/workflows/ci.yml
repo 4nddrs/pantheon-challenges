@@ -51,7 +51,7 @@ jobs:
             cp -R "$starter/." "$work/"
             cp "$tests"/*.go "$work/"
 
-            if ( cd "$work" && go vet ./... >/dev/null 2>&1 ); then
+            if ! ( cd "$work" && go vet ./... >/dev/null 2>&1 ); then
               echo "::error file=$manifest::starter does not compile"
               fail=1
             fi
