@@ -79,7 +79,7 @@ challenges/<id>/<version>.tar.gz
 
 - **No top-level prefix.** Files sit at the archive root, so extracting into `cache/challenges/<id>/<version>/` yields the directory layout above.
 - **Regular files and directories only.** No device nodes, no hardlinks, no symlinks.
-- **Deterministic.** Entries sorted lexicographically; `mtime` fixed to the generation timestamp; uid/gid `0`; uname/gname empty. Permission bits are normalised to `0644` (or `0755` when the source file is executable). Two people packaging the same directory at the same timestamp produce identical bytes.
+- **Deterministic.** Entries sorted lexicographically; `mtime` fixed to the generation timestamp; uid/gid `0`; uname/gname empty. Permission bits are normalised to `0644` (or `0755` when the source file is executable). Two people packaging the same directory at the same timestamp produce identical bytes. The executable bit is read from git's index when the directory is a checkout, because NTFS, CIFS and some container volumes report every file as executable; the filesystem is only consulted for files git does not track.
 
 Determinism exists so that the SHA-256 in the catalog means something. A package that changes between builds cannot be verified by anyone.
 

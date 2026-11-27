@@ -21,13 +21,16 @@ import (
 // Determinism is a requirement, not a nicety: the catalog publishes a SHA-256,
 // and two developers generating the same tag must produce the same bytes. So the
 // archive is fixed in every dimension an OS normally varies — entry order,
-// timestamps, ownership, and permission bits (an executable bit is preserved;
-// everything else is normalised).
+// timestamps, ownership, and permission bits. The executable bit comes from git's
+// index when the directory is a checkout, because some filesystems report every
+// file as executable (see executableIndex).
 func writePackage(srcDir, destPath string, modTime time.Time) error {
 	entries, err := collectPackageEntries(srcDir)
 	if err != nil {
 		return err
 	}
+
+	modes := loadExecutableIndex(srcDir)
 
 	if err := os.MkdirAll(filepath.Dir(destPath), 0o755); err != nil {
 		return err
@@ -47,7 +50,7 @@ func writePackage(srcDir, destPath string, modTime time.Time) error {
 	tw := tar.NewWriter(gz)
 
 	for _, rel := range entries {
-		if err := addToArchive(tw, srcDir, rel, modTime); err != nil {
+		if err := addToArchive(tw, srcDir, rel, modTime, modes); err != nil {
 			return fmt.Errorf("adding %q: %w", rel, err)
 		}
 	}
@@ -100,7 +103,7 @@ func collectPackageEntries(srcDir string) ([]string, error) {
 	return entries, nil
 }
 
-func addToArchive(tw *tar.Writer, srcDir, rel string, modTime time.Time) error {
+func addToArchive(tw *tar.Writer, srcDir, rel string, modTime time.Time, modes executableIndex) error {
 	full := filepath.Join(srcDir, filepath.FromSlash(rel))
 	info, err := os.Stat(full)
 	if err != nil {
@@ -128,7 +131,7 @@ func addToArchive(tw *tar.Writer, srcDir, rel string, modTime time.Time) error {
 	case info.Mode().IsRegular():
 		hdr.Typeflag = tar.TypeReg
 		hdr.Mode = 0o644
-		if info.Mode()&0o111 != 0 {
+		if modes.executable(full, info.Mode()&0o111 != 0) {
 			hdr.Mode = 0o755
 		}
 		hdr.Size = info.Size()
