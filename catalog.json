@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "catalog_version": "0.1.0",
-  "generated_at": "2026-11-27T04:13:42Z",
+  "generated_at": "2026-11-27T00:00:00Z",
   "publisher": {
     "name": "Pantheon"
   },
@@ -28,8 +28,8 @@
       "package": {
         "url": "challenges/build-your-own-grep/1.0.0.tar.gz",
         "format": "tar.gz",
-        "size": 5319,
-        "sha256": "4c37539bc968ef4077b7a4c54c01b25b8094a37ddfa2f47d5cf84b3478a37b4e"
+        "size": 5316,
+        "sha256": "104ffdb4ca083183898e79a176bc53e03e5a4520e998dbfc01096b03082e7c7f"
       }
     },
     {
@@ -54,8 +54,8 @@
       "package": {
         "url": "challenges/build-your-own-shell/1.0.0.tar.gz",
         "format": "tar.gz",
-        "size": 6613,
-        "sha256": "5309b81e75a7ef3339949ac4d29926a9baacfa0e0585c0324214578055f359eb"
+        "size": 6607,
+        "sha256": "bcb7b7841aa5c0a3692b177ccda08d34df3f0145204184d540e8f6336114c2ad"
       }
     },
     {
@@ -79,8 +79,8 @@
       "package": {
         "url": "challenges/implement-a-hashmap/1.0.0.tar.gz",
         "format": "tar.gz",
-        "size": 5154,
-        "sha256": "d02be4a3ea534b0579cb89bd268e18ad4f7f3df76eb2eb2d884dedd0a50a3f52"
+        "size": 5149,
+        "sha256": "29c99ce03162c445a503bfd08c8bba611357ff0469c0bc0c164d8905e6874654"
       }
     }
   ]

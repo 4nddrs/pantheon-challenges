@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "catalog_version": "0.1.0",
+  "generated_at": "2026-11-27T00:00:00Z",
+  "publisher": {
+    "name": "Pantheon"
+  },
+  "challenges": [
+    {
+      "id": "build-your-own-grep",
+      "version": "1.0.0",
+      "spec_version": "1.0",
+      "title": "Build your own grep",
+      "subtitle": "A pattern-matching engine, from the inside out",
+      "description": "Implement the matching core of grep - literal and regular-expression search across lines, with case-insensitive and inverted matching.",
+      "category": "low-level",
+      "difficulty": "intermediate",
+      "languages": [
+        "go"
+      ],
+      "tags": [
+        "cli",
+        "regexp",
+        "unix",
+        "text-processing"
+      ],
+      "estimated_time": 120,
+      "package": {
+        "url": "challenges/build-your-own-grep/1.0.0.tar.gz",
+        "format": "tar.gz",
+        "size": 5316,
+        "sha256": "104ffdb4ca083183898e79a176bc53e03e5a4520e998dbfc01096b03082e7c7f"
+      }
+    },
+    {
+      "id": "build-your-own-shell",
+      "version": "1.0.0",
+      "spec_version": "1.0",
+      "title": "Build your own shell",
+      "subtitle": "Words, quoting, and the pipeline operator",
+      "description": "Write the tokenizer and builtin dispatch of a POSIX-flavoured shell - quoting rules, escape sequences, pipeline splitting, and cd, pwd, echo, exit.",
+      "category": "operating-systems",
+      "difficulty": "advanced",
+      "languages": [
+        "go"
+      ],
+      "tags": [
+        "shell",
+        "parsing",
+        "posix",
+        "systems"
+      ],
+      "estimated_time": 180,
+      "package": {
+        "url": "challenges/build-your-own-shell/1.0.0.tar.gz",
+        "format": "tar.gz",
+        "size": 6607,
+        "sha256": "bcb7b7841aa5c0a3692b177ccda08d34df3f0145204184d540e8f6336114c2ad"
+      }
+    },
+    {
+      "id": "implement-a-hashmap",
+      "version": "1.0.0",
+      "spec_version": "1.0",
+      "title": "Implement a hash map",
+      "subtitle": "The data structure everything else is built on",
+      "description": "Build a string-keyed hash map from scratch - hashing, collision handling, and resizing - without using the language's built-in map.",
+      "category": "data-structures",
+      "difficulty": "intermediate",
+      "languages": [
+        "go"
+      ],
+      "tags": [
+        "hashing",
+        "data-structures",
+        "algorithms"
+      ],
+      "estimated_time": 90,
+      "package": {
+        "url": "challenges/implement-a-hashmap/1.0.0.tar.gz",
+        "format": "tar.gz",
+        "size": 5149,
+        "sha256": "29c99ce03162c445a503bfd08c8bba611357ff0469c0bc0c164d8905e6874654"
+      }
+    }
+  ]
+}

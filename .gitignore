@@ -1,12 +1,18 @@
 # Generated distribution artifacts.
-# catalog.json is intentionally committed: it is the canonical index and must be
-# servable directly from the repository without a release step. Packages are not.
+#
+# catalog.json and dist/ ARE committed: the published tree is the repository's
+# dist/ directory, so a raw.githubusercontent URL serves both the index and the
+# packages with zero release machinery. The archives are byte-stable (see
+# TestPublishedCatalogMatchesContent), so they only change when content changes.
+#
+# Switch to GitHub Release assets when the collection outgrows a few hundred KB.
 /*.tar.gz
 /*.sha256
+/dist/a
+/dist/b
 
 # Build scratch space
 /tmp/
-/dist/
 
 # Editors / OS
 .DS_Store
