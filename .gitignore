@@ -1,0 +1,16 @@
+# Generated distribution artifacts.
+# catalog.json is intentionally committed: it is the canonical index and must be
+# servable directly from the repository without a release step. Packages are not.
+/*.tar.gz
+/*.sha256
+
+# Build scratch space
+/tmp/
+/dist/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
