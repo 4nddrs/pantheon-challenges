@@ -1,0 +1,29 @@
+spec_version: "1.0"
+id: implement-a-hashmap
+version: 1.0.0
+title: Implement a hash map
+subtitle: The data structure everything else is built on
+description: Build a string-keyed hash map from scratch - hashing, collision handling, and resizing - without using the language's built-in map.
+category: data-structures
+difficulty: intermediate
+authors:
+  - Pantheon
+license: MIT
+estimated_time: 90
+tags:
+  - hashing
+  - data-structures
+  - algorithms
+requirements:
+  - Go 1.21 or newer must already be installed; Pantheon never installs toolchains.
+  - Storage must not use Go's built-in map. The exercise is the map.
+instructions: README.md
+hints: hints.md
+languages:
+  - id: go
+    name: Go
+    runner: go
+    starter: starter/go
+    tests: tests/go
+validation:
+  timeout_seconds: 120

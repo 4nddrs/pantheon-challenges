@@ -2,48 +2,53 @@
 
 Challenge content for **[Pantheon](../pantheon)** — a terminal-first playground for people who program because they enjoy programming.
 
-This repository contains **content only**. It holds no Go code required by the application, has no compile-time relationship with Pantheon Core, and versions independently of it. Authoring a challenge requires a text editor — not the Go toolchain.
+This repository contains **content only**. It holds no Go code required by the application, has no compile-time relationship with Pantheon Core, and versions independently of it. Authoring a challenge requires a text editor, not the Go toolchain.
 
-> Status: **Phase 01 — structure only.** Schemas, the catalog, and the first challenge arrive in milestone M1.
+> Status: **Challenge Specification 1.0 implemented.** Three example challenges, both schemas, contributor tooling, and a reproducible catalog generator.
 
-## Structure
+## What is here
 
 ```
 pantheon-challenges/
-├── catalog.json                    # discovery index (generated, M2)
-├── catalog.schema.json             # catalog contract
-├── schemas/
-│   └── challenge.schema.json       # manifest contract (authoritative)
+├── catalog.json               # generated discovery index, committed for review
+├── catalog.schema.json        # catalog contract
+├── SPEC.md                    # the public specification
+├── CONTRIBUTING.md            # how to author a challenge
 ├── challenges/
-│   └── <challenge-id>/
-│       └── <version>/
-│           ├── challenge.yaml      # the authoritative definition
-│           ├── README.md           # instructions
-│           ├── hints.md            # optional, progressive hints
-│           ├── starter/
-│           │   └── <language>/     # scaffolding the user edits
-│           ├── tests/
-│           │   └── <language>/     # the suite that decides pass/fail
-│           └── assets/             # optional fixtures
-└── scripts/                        # validation and catalog generation
+│   ├── build-your-own-grep/1.0.0/
+│   ├── build-your-own-shell/1.0.0/
+│   └── implement-a-hashmap/1.0.0/
+├── schemas/
+│   └── challenge.schema.json  # manifest contract
+└── scripts/pch/               # validator and catalog generator (own Go module)
 ```
 
 ## The three rules that matter
 
-1. **Published versions are immutable.** `/challenges/<id>/<version>/` is never edited after publication. A fix is a new version. This is what makes SHA-256 verification meaningful.
-2. **Declarative only.** A manifest declares *what the challenge needs*. It never contains a command to run. Pantheon Core decides how to build and test — see [ADR-004](../pantheon/docs/adr/ADR-004-declarative-challenge-specification.md).
-3. **Tests must exit non-zero on failure.** That single obligation is the whole authoring contract. Richer per-test reporting is an optional enhancement — see [ADR-009](../pantheon/docs/adr/ADR-009-runner-result-contract.md).
+1. **Published versions are immutable.** `/challenges/<id>/<version>/` is never edited after publication. A fix is a new version.
+2. **Declarative only.** A manifest declares *what the challenge needs*. It never contains a command. Pantheon Core decides how to build and test.
+3. **Tests must exit non-zero on failure.** That single obligation is the whole authoring contract; richer reporting is an enhancement.
 
-## Scope
+## Commands
 
-Initial categories: `algorithms`, `data-structures`, `systems`, `operating-systems`, `networking`, `compilers`, `databases`, `low-level`, `creative-coding`.
+```bash
+make validate    # validate every challenge against the specification
+make test        # tooling tests, including a whole-repository check
+make catalog     # rebuild packages and regenerate catalog.json
+```
 
-Initial difficulties: `beginner`, `intermediate`, `advanced`, `expert`.
+## The initial collection
 
-Quality over quantity. A challenge that teaches something and stays interesting for two hours is worth more than ten that teach nothing.
+| Challenge | Category | Difficulty | Time |
+| --- | --- | --- | --- |
+| [Build your own grep](challenges/build-your-own-grep/1.0.0/README.md) | low-level | intermediate | 2h |
+| [Implement a hash map](challenges/implement-a-hashmap/1.0.0/README.md) | data-structures | intermediate | 1.5h |
+| [Build your own shell](challenges/build-your-own-shell/1.0.0/README.md) | operating-systems | advanced | 3h |
 
-## Related documents
+Each ships one language — Go. The schema supports up to eight; the content policy starts at one because authoring five translations of the same lesson is a fivefold cost for no additional teaching. Declaring a language whose starter and tests do not actually run would be worse than not declaring it.
 
-- [Challenge Specification 1.0](../pantheon/docs/adr/ADR-004-declarative-challenge-specification.md)
-- [Distribution model](../pantheon/docs/adr/ADR-005-catalog-and-package-distribution.md)
-- [Contributing guide](CONTRIBUTING.md)
+## Documents
+
+- [**SPEC.md**](SPEC.md) — the specification: manifest, catalog, package format, validation rules, versioning
+- [**CONTRIBUTING.md**](CONTRIBUTING.md) — authoring, validating, packaging
+- Core architecture: [../pantheon/docs/ARCHITECTURE.md](../pantheon/docs/ARCHITECTURE.md)

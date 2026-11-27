@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate content and tooling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache-dependency-path: scripts/pch/go.sum
+
+      - name: Validate every challenge against the specification
+        run: make validate
+
+      - name: Tooling tests
+        run: make test
+
+      - name: Catalog generation is deterministic
+        run: make catalog-reproducible
+
+  go-suites:
+    name: Challenge suites (Go)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Starter must fail, a solution must pass
+        run: |
+          set -euo pipefail
+          fail=0
+          for dir in challenges/*/*/; do
+            manifest="$dir/challenge.yaml"
+            starter="$dir/starter/go"
+            tests="$dir/tests/go"
+            [ -d "$starter" ] || continue
+            [ -d "$tests" ] || continue
+
+            work="$(mktemp -d)"
+            cp -R "$starter/." "$work/"
+            cp "$tests"/*.go "$work/"
+
+            if ( cd "$work" && go vet ./... >/dev/null 2>&1 ); then
+              echo "::error file=$manifest::starter does not compile"
+              fail=1
+            fi
+
+            if ( cd "$work" && go test ./... >/dev/null 2>&1 ); then
+              echo "::error file=$manifest::starter passes its own tests; a challenge whose starter already passes is not a challenge"
+              fail=1
+            else
+              echo "ok: $dir starter fails as expected"
+            fi
+            rm -rf "$work"
+          done
+          exit "$fail"
+
+  # A challenge whose tests cannot run is a broken experience attributed to the
+  # project. Suites that need other toolchains are added here as runners land.

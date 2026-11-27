@@ -1,0 +1,30 @@
+spec_version: "1.0"
+id: build-your-own-grep
+version: 1.0.0
+title: Build your own grep
+subtitle: A pattern-matching engine, from the inside out
+description: Implement the matching core of grep - literal and regular-expression search across lines, with case-insensitive and inverted matching.
+category: low-level
+difficulty: intermediate
+authors:
+  - Pantheon
+license: MIT
+estimated_time: 120
+tags:
+  - cli
+  - regexp
+  - unix
+  - text-processing
+requirements:
+  - Go 1.21 or newer must already be installed; Pantheon never installs toolchains.
+  - The command-line plumbing is provided. The work is in the matching engine.
+instructions: README.md
+hints: hints.md
+languages:
+  - id: go
+    name: Go
+    runner: go
+    starter: starter/go
+    tests: tests/go
+validation:
+  timeout_seconds: 120

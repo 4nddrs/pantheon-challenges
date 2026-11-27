@@ -1,0 +1,30 @@
+spec_version: "1.0"
+id: build-your-own-shell
+version: 1.0.0
+title: Build your own shell
+subtitle: Words, quoting, and the pipeline operator
+description: Write the tokenizer and builtin dispatch of a POSIX-flavoured shell - quoting rules, escape sequences, pipeline splitting, and cd, pwd, echo, exit.
+category: operating-systems
+difficulty: advanced
+authors:
+  - Pantheon
+license: MIT
+estimated_time: 180
+tags:
+  - shell
+  - parsing
+  - posix
+  - systems
+requirements:
+  - Go 1.21 or newer must already be installed; Pantheon never installs toolchains.
+  - Only parsing and builtin dispatch are graded. Process execution is out of scope.
+instructions: README.md
+hints: hints.md
+languages:
+  - id: go
+    name: Go
+    runner: go
+    starter: starter/go
+    tests: tests/go
+validation:
+  timeout_seconds: 120

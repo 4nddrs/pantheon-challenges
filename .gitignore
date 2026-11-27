@@ -14,3 +14,6 @@
 .vscode/
 *.swp
 *~
+
+# Compiled tooling binary (build artifacts are never committed)
+/scripts/pch/pch
